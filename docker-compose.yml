@@ -1,0 +1,35 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    networks:
+      - searxng-net
+    ports:
+      - "8080:8080"
+
+  redis:
+    image: valkey/valkey:8-alpine
+    container_name: redis
+    networks:
+      - searxng-net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    networks:
+      - searxng-net
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+
+networks:
+  searxng-net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

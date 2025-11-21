@@ -1,0 +1,29 @@
+{% extends "simple/base.html" %}
+{% from 'simple/icons.html' import icon_big %}
+
+{% block head %}{{ super() }}
+<style>
+  /* Remove SearXNG wordmark completely */
+  #main_index::before {
+      content: none !important;
+      background: none !important;
+  }
+
+  /* Prevent background logo behind title */
+  .index .title {
+      background: none !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="index">
+    <div class="title">
+        <img src="/static/themes/simple/img/logo.png"
+             style="max-height:150px; margin-bottom:20px;">
+    </div>
+
+    {% include 'simple/simple_search.html' %}
+</div>
+{% endblock %}
+

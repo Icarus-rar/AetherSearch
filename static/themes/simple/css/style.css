@@ -1,0 +1,18 @@
+/* REMOVE the auto-generated big SearXNG header */
+#main_index::before {
+    content: none !important;
+    display: none !important;
+}
+/* Remove SearXNG homepage logo completely */
+#main_index::before {
+    content: none !important;
+    background: none !important;
+}
+
+/* Remove any other injected SVG logos */
+.index .title svg,
+.index svg,
+#main_index svg {
+    display: none !important;
+}
+
